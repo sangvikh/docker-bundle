@@ -77,7 +77,7 @@ tar \
     --checkpoint=1000 \
     --checkpoint-action=ttyout=">>> tar progress: %u files archived\r" \
     --totals \
-    --zstd \
+    -I 'zstd -T0' \
     -cf - \
     -C "$(dirname "$SCRIPT_DIR")" \
     "$(basename "$SCRIPT_DIR")" \
