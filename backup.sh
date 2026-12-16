@@ -94,19 +94,19 @@ if [ "${#TAR_EXCLUDES[@]}" -gt 0 ]; then
     echo "Excluding: ${TAR_EXCLUDES[*]}"
 fi
 
-# Save currently available images
-echo
-echo "=============================="
-echo "Saving Docker images..."
-echo "=============================="
-"$SCRIPT_DIR/images/save-images.sh"
-
 # Stop all stacks cleanly
 echo
 echo "=============================="
 echo "Stopping all containers..."
 echo "=============================="
 "$COMPOSE_SH" down
+
+# Save currently available images
+echo
+echo "=============================="
+echo "Saving Docker images..."
+echo "=============================="
+"$SCRIPT_DIR/images/save-images.sh"
 
 # Create archive + checksum
 echo
